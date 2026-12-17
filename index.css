@@ -1,161 +1,640 @@
+:root {
+  --sign: #0b4ea2; /* 주차 표지판 파랑 */
+  --sign-dark: #073a7a;
+  --curb: #ffc20e; /* 노면 노란색 */
+  --ink: #14212f;
+  --muted: #3a4656; /* 야외 햇빛에서도 읽히게 진하게 */
+  --bg: #eef1f5;
+  --line: #b5c0ce;
+  --danger: #b3261e;
+  --bar-h: calc(88px + env(safe-area-inset-bottom));
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 18px;
+  -webkit-text-size-adjust: 100%;
+  accent-color: var(--sign);
+  word-break: keep-all; /* 한국어는 단어 단위로 줄바꿈 */
+}
+
 * {
-  padding: 0;
+  box-sizing: border-box;
   margin: 0;
-  font-family: "Nanum Gothic", sans-serif;
+  padding: 0;
 }
-
-main {
-  display: flex;
-  align-items: center;
-  justify-items: center;
-  flex-direction: column;
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
 }
-
-h1 {
-  width: 100%;
-  background-color: #34495e;
-  color: white;
-}
-
-h1,
-h2 {
-  padding: 10px 0px;
-  text-align: center;
-}
-
-li {
+ul {
   list-style: none;
 }
-button {
-  all: unset;
+button,
+input,
+.file-btn {
+  font: inherit;
+  color: inherit;
+}
+button,
+.file-btn {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: var(--curb);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--curb);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 
-#wrap {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-direction: column;
-}
-
-.car__wrap {
-  display: flex;
+/* ---------- 버튼 ---------- */
+.primary,
+.secondary,
+.file-btn {
+  min-height: 60px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-flow: column;
+  white-space: nowrap;
 }
-
-.car__wrap > div {
-  width: 100vw;
+.primary {
+  background: var(--sign);
+  color: #fff;
 }
-
-.enter__car {
-  border-bottom: 1px solid #34495e;
+.primary:active {
+  background: var(--sign-dark);
 }
-
-.enter__car__input__container {
-  display: flex;
+.primary.is-danger {
+  background: var(--danger);
 }
-.enter__car__input {
-  all: unset;
-  width: 80%;
-  height: 50px;
-  font-size: 40px;
+.secondary,
+.file-btn {
+  background: #fff;
+  border: 2px solid var(--line);
 }
-.enter__car__button {
-  all: unset;
-  width: 20%;
-  height: 50px;
-  text-align: center;
-  background-color: #34495e;
-  color: white;
-  font-size: 23px;
-  cursor: pointer;
+.secondary:active,
+.file-btn:active {
+  background: #e3ebf7;
 }
-
-.car__list li {
-  padding: 8px;
-  font-size: 40px;
-  font-weight: bold;
-  text-align: center;
-  letter-spacing: 3px;
-  border-top: 1px solid rgb(189, 189, 189);
-  cursor: pointer;
+.nav-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sign);
+  font-weight: 800;
+  white-space: nowrap;
 }
-.car__list ul {
-  border-bottom: 1px solid rgb(189, 189, 189);
-}
-
-.car__info__panel {
-  position: absolute;
+.wide {
   width: 100%;
-  height: 70vh;
-  bottom: 0px;
-  padding-top: 30px;
-  z-index: 2;
+}
+.link {
+  min-height: 48px;
+  padding: 0 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--muted);
+}
+.danger {
+  color: var(--danger);
+}
+
+/* ---------- 상단 ---------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  background-color: wheat;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background: var(--sign);
+  color: #fff;
 }
-.car__info__panel h3 {
-  font-size: 25px;
+.top h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+.top nav {
+  display: flex;
+  gap: 6px;
+}
+.p-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  font-size: 1.4rem;
+  font-weight: 900;
 }
 
-.car__info__list > div {
+/* ---------- 검색 ---------- */
+.search {
+  position: sticky;
+  top: calc(64px + env(safe-area-inset-top));
+  z-index: 2;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.search input {
   width: 100%;
-  padding: 0px 10px;
+  height: 52px;
+  padding: 0 52px 0 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+.search input::placeholder,
+.entry input::placeholder {
+  color: #5b6778;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.search input:focus,
+.entry input:focus {
+  border-color: var(--sign);
+  outline: none;
+  box-shadow: none;
+}
+.search__clear {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.search__clear[hidden] {
+  display: none;
+}
+
+/* ---------- 목록 ---------- */
+main {
+  padding: 12px 14px calc(var(--bar-h) + 96px);
+}
+.count {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-weight: 700;
+}
+/* ---------- 번호판 ---------- */
+.plate {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  height: 58px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.plate__band {
+  flex: none;
+  width: 14px;
+  background: var(--sign);
+}
+.plate__num {
+  display: flex;
+  align-items: center;
+  padding: 0 12px 0 10px;
+  font-size: clamp(1.2rem, 5.9vw, 1.65rem);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.plate--lg {
+  height: 84px;
+  margin: 0 auto 20px;
+  display: flex;
+  width: fit-content;
+}
+.plate--lg .plate__band {
+  width: 20px;
+}
+.plate--lg .plate__num {
+  font-size: clamp(1.8rem, 10vw, 2.6rem);
+}
+.plate--sm {
+  height: 40px;
+  border-width: 2px;
+}
+.plate--sm .plate__band {
+  width: 9px;
+}
+.plate--sm .plate__num {
+  font-size: 1.2rem;
+  padding: 0 8px 0 6px;
+}
+
+.cars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.car {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, auto) auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid var(--line);
+  text-align: left;
+}
+.car:active {
+  background: #e3ebf7;
+}
+.car strong {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.car__meta {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.empty {
+  padding: 48px 12px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* ---------- 입차 바 (엄지가 닿는 아래쪽) ---------- */
+.entry {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 2px solid var(--line);
+}
+.entry input {
+  flex: 1;
+  min-width: 0;
+  height: 64px;
+  padding: 0 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.entry .primary {
+  min-height: 64px;
+  min-width: 96px;
+  font-size: 1.35rem;
+}
+
+/* ---------- 다이얼로그 ---------- */
+dialog {
+  border: 0;
+  color: var(--ink);
+  max-width: 100%;
+  max-height: 100%;
+}
+dialog::backdrop {
+  background: rgba(10, 20, 35, 0.6);
+}
+.sheet {
+  margin: auto auto 0;
+  width: 100%;
+  padding: 26px 18px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: #fff;
+}
+.sheet[open] {
+  animation: rise 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes rise {
+  from {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+}
+.receipt {
+  display: grid;
+  gap: 8px;
+  font-size: 1.25rem;
+}
+.receipt div {
+  display: flex;
+  justify-content: space-between;
+}
+.receipt dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+.receipt dd {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.fee {
+  margin: 18px 0;
+  padding: 16px 18px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 14px;
+  background: var(--curb);
+  font-weight: 800;
+}
+.fee strong {
+  font-size: clamp(2rem, 10vw, 2.6rem);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 10px;
+}
+.actions .primary {
+  font-size: 1.5rem;
+}
+.actions--even {
+  grid-template-columns: 1fr 1fr;
+}
+.sheet__more {
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ask__msg {
+  margin: 4px 0 20px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.ask__input {
+  width: 100%;
+  height: 64px;
+  margin-bottom: 18px;
+  padding: 0 16px;
+  border: 2px solid var(--sign);
+  border-radius: 12px;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.ask__input[hidden] {
+  display: none;
+}
+/* 엔터의 기본 버튼이 '예'가 되도록 DOM에서는 앞, 화면에서는 오른쪽 */
+#ask-yes {
+  order: 2;
+}
+
+.full {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 0 40px;
+  background: var(--bg);
+}
+.dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 45px;
-  font-weight: 900;
-  box-sizing: border-box;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background: var(--sign);
+  color: #fff;
 }
-
-.car__info__list > div > span:first-child {
-  font-size: 25px;
+.dialog-head h2 {
+  font-size: 1.4rem;
 }
-
-.car__info__list {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 30px;
-}
-
-.car_info_buttons button {
-  width: 50%;
-  padding: 10px 0px;
+.date-pick {
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 45px;
-  color: white;
-  cursor: pointer;
+  gap: 10px;
+  padding: 16px 14px 0;
+  font-weight: 700;
 }
-.outCar__button {
-  background-color: rgb(50, 50, 156);
+.date-pick input {
+  flex: 1;
+  height: 52px;
+  padding: 0 12px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
 }
-.cancel__button {
-  background-color: rgb(172, 65, 65);
-}
-.car_info_buttons {
-  width: 100%;
-  margin-bottom: 100px;
-  justify-self: flex-end;
+.total {
+  margin: 14px;
+  padding: 16px 18px;
   display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+.total strong {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+.history {
+  margin: 0 14px;
+  background: #fff;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+}
+.history li {
+  display: grid;
+  grid-template-columns: minmax(0, auto) auto;
+  justify-content: space-between;
+  gap: 6px 12px;
   align-items: center;
-  justify-content: space-around;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+.history li:first-child {
+  border-top: 0;
+}
+.history strong {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.history__meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.history__undo {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 2px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.history .empty {
+  display: block;
 }
 
-.black__screen {
-  position: absolute;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
+.fee-form,
+.backup {
+  margin: 16px 14px 0;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid var(--line);
 }
-.hidden {
+.fee-form h3,
+.backup h3 {
+  font-size: 1.1rem;
+}
+.fee-form label {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 700;
+}
+.fee-form label span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.fee-form input {
+  width: 5.5em;
+  height: 52px;
+  padding: 0 12px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  text-align: right;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.hint {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.backup__status {
+  font-weight: 800;
+}
+.backup .secondary,
+.backup .file-btn {
+  font-size: 1rem;
+  padding: 0 10px;
+}
+
+/* ---------- 토스트 (popover로 모달 위 top layer에 뜬다) ---------- */
+.toast {
+  position: fixed;
+  inset: auto 14px calc(var(--bar-h) + 12px) 14px;
+  width: auto;
+  margin: 0;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 8px 8px 18px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(10, 20, 35, 0.3);
+}
+.toast:not(:popover-open) {
   display: none;
+}
+.toast[hidden] {
+  display: none;
+}
+.toast button {
+  flex: none;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--curb);
+  color: var(--ink);
+  font-weight: 800;
+}
+.toast button[hidden] {
+  display: none;
+}
+
+/* ---------- 좁은 폰 (360px 등) ---------- */
+@media (max-width: 380px) {
+  .top h1 {
+    font-size: 1.2rem;
+  }
+  .p-mark {
+    display: none;
+  }
+  .entry .primary {
+    min-width: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open] {
+    animation: none;
+  }
 }

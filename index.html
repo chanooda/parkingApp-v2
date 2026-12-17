@@ -2,41 +2,120 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- interactive-widget: 키보드가 올라오면 화면을 줄여서 아래 입차칸이 키보드 위에 보이게 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#0b4ea2" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
     <link rel="stylesheet" href="./index.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap" rel="stylesheet" />
     <title>주차요금정산</title>
   </head>
   <body>
-    <div id="wrap">
-      <main class="black">
-        <h1>주차요금정산</h1>
-        <div class="car__wrap">
-          <div class="enter__car">
-            <div class="enter__car__input__container">
-              <input class="enter__car__input" type="text" placeholder="차량번호" required />
-              <button class="enter__car__button">입력</button>
-            </div>
-          </div>
-          <div class="car__list">
-            <h2>주차된 차량 목록</h2>
-            <ul></ul>
-          </div>
-        </div>
-        <div class="car__info__panel hidden">
-          <h3>차량 출차</h3>
-          <div class="car__info__list"></div>
-          <div class="car_info_buttons">
-            <button class="outCar__button panel__button">출차</button>
-            <button class="cancel__button panel__button">취소</button>
-          </div>
-        </div>
-      </main>
-      <div class="black__screen hidden"></div>
+    <header class="top">
+      <h1><span class="p-mark" aria-hidden="true">P</span>주차요금정산</h1>
+      <nav>
+        <button type="button" class="nav-btn" id="open-history">정산 내역</button>
+        <button type="button" class="nav-btn" id="open-settings">설정</button>
+      </nav>
+    </header>
+
+    <div class="search">
+      <label for="search-input" class="sr-only">차량 검색</label>
+      <input id="search-input" type="search" placeholder="검색 (뒷번호만 입력해도 돼요)" enterkeyhint="search" autocomplete="off" />
+      <button type="button" class="search__clear" id="search-clear" aria-label="검색어 지우기" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
+      </button>
     </div>
+
+    <main>
+      <p class="count" id="count"></p>
+      <ul class="cars" id="car-list"></ul>
+    </main>
+
+    <form class="entry" id="entry-form" autocomplete="off">
+      <label for="plate-input" class="sr-only">입차할 차량번호</label>
+      <input id="plate-input" type="text" placeholder="입차할 차량번호" enterkeyhint="done" />
+      <button type="submit" class="primary">입차</button>
+    </form>
+
+    <!-- 출차 -->
+    <dialog id="out-dialog" class="sheet" aria-labelledby="out-plate">
+      <form method="dialog">
+        <div class="plate plate--lg" id="out-plate"></div>
+        <dl class="receipt">
+          <div><dt>입차</dt><dd id="out-in"></dd></div>
+          <div><dt>출차</dt><dd id="out-out"></dd></div>
+          <div><dt>주차시간</dt><dd id="out-dur"></dd></div>
+        </dl>
+        <p class="fee"><span>받을 요금</span><strong id="out-fee"></strong></p>
+        <div class="actions">
+          <button value="cancel" class="secondary">닫기</button>
+          <button value="out" class="primary">출차</button>
+        </div>
+        <div class="sheet__more">
+          <button value="edit" class="link">번호 수정</button>
+          <button value="delete" class="link danger">잘못 입력한 차량 삭제</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 확인창 -->
+    <dialog id="ask-dialog" class="sheet" aria-labelledby="ask-msg">
+      <form method="dialog">
+        <p class="ask__msg" id="ask-msg"></p>
+        <input id="ask-input" class="ask__input" type="text" autocomplete="off" aria-labelledby="ask-msg" hidden />
+        <div class="actions">
+          <button value="yes" class="primary" id="ask-yes">예</button>
+          <button value="no" class="secondary">아니요</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 정산 내역 -->
+    <dialog id="history-dialog" class="full" aria-labelledby="history-title">
+      <header class="dialog-head">
+        <h2 id="history-title">정산 내역</h2>
+        <form method="dialog"><button class="nav-btn">닫기</button></form>
+      </header>
+      <label class="date-pick">날짜 <input type="date" id="history-date" /></label>
+      <p class="total"><span id="history-count"></span><strong id="history-sum"></strong></p>
+      <ul class="history" id="history-list"></ul>
+    </dialog>
+
+    <!-- 설정 -->
+    <dialog id="settings-dialog" class="full" aria-labelledby="settings-title">
+      <header class="dialog-head">
+        <h2 id="settings-title">설정</h2>
+        <form method="dialog"><button class="nav-btn">닫기</button></form>
+      </header>
+      <form id="fee-form" class="fee-form">
+        <h3>주차 요금</h3>
+        <label>기본 시간 <span><input name="baseMin" type="number" inputmode="numeric" min="0" required />분</span></label>
+        <label>기본 요금 <span><input name="baseFee" type="number" inputmode="numeric" min="0" step="100" required />원</span></label>
+        <label>추가 시간 단위 <span><input name="unitMin" type="number" inputmode="numeric" min="1" required />분</span></label>
+        <label>단위당 추가 요금 <span><input name="unitFee" type="number" inputmode="numeric" min="0" step="100" required />원</span></label>
+        <label>하루 최대 요금 <span><input name="maxFee" type="number" inputmode="numeric" min="0" step="100" required />원</span></label>
+        <p class="hint">최대 요금을 0으로 두면 상한 없이 계산해요.<br />저장하면 지금 주차 중인 차량에도 바로 적용돼요.</p>
+        <p class="hint" id="fee-example"></p>
+        <button type="submit" class="primary wide" id="fee-save">요금 저장</button>
+      </form>
+      <section class="backup">
+        <h3>백업</h3>
+        <p class="hint">휴대폰을 바꾸거나 데이터가 지워질 때를 대비해 파일로 저장해 두세요.</p>
+        <p class="backup__status" id="backup-status"></p>
+        <div class="actions actions--even">
+          <button type="button" class="secondary" id="export-btn">백업 파일 저장</button>
+          <label class="secondary file-btn">백업 불러오기<input type="file" id="import-input" accept="application/json,.json" hidden /></label>
+        </div>
+      </section>
+    </dialog>
+
+    <div class="toast" id="toast" popover="manual" role="status" aria-live="polite">
+      <span id="toast-msg"></span>
+      <button type="button" id="toast-undo" hidden>되돌리기</button>
+    </div>
+
     <script src="index.js"></script>
   </body>
 </html>
