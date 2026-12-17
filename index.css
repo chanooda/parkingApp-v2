@@ -1,3 +1,29 @@
+/* Pretendard (SIL OFL 1.1, fonts/LICENSE.txt). 상용 한글 2,350자 서브셋, 쓰는 굵기만 */
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/Pretendard-SemiBold.subset.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/Pretendard-Bold.subset.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 800;
+  font-display: swap;
+  src: url("./fonts/Pretendard-ExtraBold.subset.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 900;
+  font-display: swap;
+  src: url("./fonts/Pretendard-Black.subset.woff2") format("woff2");
+}
+
 /* 중장년 사용자 기준: 큰 글자, 강조색은 두 가지(파랑=누르는 버튼, 노랑=받을 요금)만 */
 :root {
   --blue: #0b4ea2;
@@ -9,7 +35,7 @@
   --line: #c3ccd8;
   --danger: #b3261e;
   --bar-h: calc(92px + env(safe-area-inset-bottom));
-  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
   font-size: 20px;
   color: var(--ink);
   background: var(--bg);

@@ -1,6 +1,8 @@
 // 파일을 바꾸면 VERSION을 올려야 폰에 새 버전이 깔린다
-const VERSION = "v5";
-const FILES = ["./", "./index.html", "./index.css", "./index.js", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const VERSION = "v6";
+const FILES = ["./", "./index.html", "./index.css", "./index.js", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png",
+  "./fonts/Pretendard-SemiBold.subset.woff2", "./fonts/Pretendard-Bold.subset.woff2",
+  "./fonts/Pretendard-ExtraBold.subset.woff2", "./fonts/Pretendard-Black.subset.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
