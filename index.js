@@ -51,7 +51,8 @@ const dayKey = (d) => {
 };
 const norm = (s) => s.replace(/\s/g, "");
 const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const plateHTML = (num) => `<span class="plate__band" aria-hidden="true"></span><span class="plate__num">${esc(num)}</span>`;
+// 지역명 번호판(서울12가3456)은 좁은 화면에서 지역명 뒤에서만 줄바꿈
+const plateHTML = (num) => esc(num).replace(/^([가-힣]{2})(?=\d)/, "$1<wbr>");
 const parkedOnly = ({ outCarTime, minutes, fee, ...car }) => car;
 
 // 자체 점검 (기본 요금 기준)
@@ -144,9 +145,9 @@ const renderCars = () => {
     .map((c) => {
       const min = minutesBetween(c.inCarTime, now);
       return `<li><button type="button" class="car" data-id="${c.id}">
-        <span class="plate">${plateHTML(c.carNumber)}</span>
+        <span class="num">${plateHTML(c.carNumber)}</span>
         <strong>${won(feeFor(min))}</strong>
-        <span class="car__meta">${when(c.inCarTime, now)} 입차 · ${duration(min)} 경과</span>
+        <span class="car__meta">${when(c.inCarTime, now)} 입차 · ${duration(min)}</span>
       </button></li>`;
     })
     .join("");
@@ -199,7 +200,6 @@ const openOut = (id) => {
   pending = { ...car, outCarTime, minutes, fee: feeFor(minutes) };
   $("#out-plate").innerHTML = plateHTML(car.carNumber);
   $("#out-in").textContent = when(car.inCarTime);
-  $("#out-out").textContent = time(outCarTime);
   $("#out-dur").textContent = duration(minutes);
   $("#out-fee").textContent = won(pending.fee);
   $out.returnValue = "";
@@ -258,7 +258,7 @@ const renderHistory = () => {
   $("#history-list").innerHTML = items.length
     ? items
         .map(
-          (h) => `<li><span class="plate plate--sm">${plateHTML(h.carNumber)}</span>
+          (h) => `<li><span class="num num--sm">${plateHTML(h.carNumber)}</span>
           <strong>${won(h.fee)}</strong>
           <span class="history__meta">${when(h.inCarTime, h.outCarTime)} – ${time(h.outCarTime)} · ${duration(h.minutes)}</span>
           <button type="button" class="history__undo" data-id="${h.id}" data-out="${h.outCarTime}">출차 취소</button></li>`

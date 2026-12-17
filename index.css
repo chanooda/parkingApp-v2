@@ -1,19 +1,20 @@
+/* 중장년 사용자 기준: 큰 글자, 강조색은 두 가지(파랑=누르는 버튼, 노랑=받을 요금)만 */
 :root {
-  --sign: #0b4ea2; /* 주차 표지판 파랑 */
-  --sign-dark: #073a7a;
-  --curb: #ffc20e; /* 노면 노란색 */
-  --ink: #14212f;
-  --muted: #3a4656; /* 야외 햇빛에서도 읽히게 진하게 */
-  --bg: #eef1f5;
-  --line: #b5c0ce;
+  --blue: #0b4ea2;
+  --blue-dark: #073a7a;
+  --yellow: #ffc20e;
+  --ink: #111c28;
+  --muted: #3a4656;
+  --bg: #f2f4f7;
+  --line: #c3ccd8;
   --danger: #b3261e;
-  --bar-h: calc(88px + env(safe-area-inset-bottom));
+  --bar-h: calc(92px + env(safe-area-inset-bottom));
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
+  font-size: 20px;
   color: var(--ink);
   background: var(--bg);
-  font-size: 18px;
   -webkit-text-size-adjust: 100%;
-  accent-color: var(--sign);
+  accent-color: var(--blue);
   word-break: keep-all; /* 한국어는 단어 단위로 줄바꿈 */
 }
 
@@ -43,13 +44,12 @@ button,
   -webkit-tap-highlight-color: transparent;
 }
 ::selection {
-  background: var(--curb);
+  background: var(--yellow);
   color: var(--ink);
 }
 :focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
-  box-shadow: 0 0 0 7px var(--curb);
 }
 .sr-only {
   position: absolute;
@@ -58,27 +58,31 @@ button,
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
+input::placeholder {
+  color: #5b6778;
+  font-weight: 600;
+}
 
 /* ---------- 버튼 ---------- */
 .primary,
 .secondary,
 .file-btn {
-  min-height: 60px;
+  min-height: 64px;
   padding: 0 20px;
   border-radius: 12px;
+  font-size: 1.1rem;
   font-weight: 800;
-  font-size: 1.15rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
 }
 .primary {
-  background: var(--sign);
+  background: var(--blue);
   color: #fff;
 }
 .primary:active {
-  background: var(--sign-dark);
+  background: var(--blue-dark);
 }
 .primary.is-danger {
   background: var(--danger);
@@ -90,14 +94,14 @@ button,
 }
 .secondary:active,
 .file-btn:active {
-  background: #e3ebf7;
+  background: var(--bg);
 }
 .nav-btn {
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
   background: #fff;
-  color: var(--sign);
+  color: var(--blue);
   font-weight: 800;
   white-space: nowrap;
 }
@@ -107,11 +111,11 @@ button,
 .link {
   min-height: 48px;
   padding: 0 8px;
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
   text-decoration: underline;
   text-underline-offset: 3px;
-  color: var(--muted);
 }
 .danger {
   color: var(--danger);
@@ -126,49 +130,36 @@ button,
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-  background: var(--sign);
+  min-height: 68px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--blue);
   color: #fff;
 }
 .top h1 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   white-space: nowrap;
 }
 .top nav {
   display: flex;
   gap: 6px;
 }
-.p-mark {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 2px solid #fff;
-  border-radius: 6px;
-  font-size: 1.4rem;
-  font-weight: 900;
-}
 
 /* ---------- 검색 ---------- */
 .search {
   position: sticky;
-  top: calc(64px + env(safe-area-inset-top));
+  top: calc(68px + env(safe-area-inset-top));
   z-index: 2;
-  padding: 10px 14px;
+  padding: 12px 16px;
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
 }
 .search input {
   width: 100%;
-  height: 52px;
-  padding: 0 52px 0 16px;
+  height: 56px;
+  padding: 0 56px 0 16px;
   border: 2px solid var(--line);
   border-radius: 12px;
   background: #fff;
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 700;
   -webkit-appearance: none;
   appearance: none;
@@ -176,93 +167,34 @@ button,
 .search input::-webkit-search-cancel-button {
   display: none;
 }
-.search input::placeholder,
-.entry input::placeholder {
-  color: #5b6778;
-  font-weight: 600;
-  letter-spacing: 0;
-}
 .search input:focus,
 .entry input:focus {
-  border-color: var(--sign);
+  border-color: var(--blue);
   outline: none;
-  box-shadow: none;
 }
 .search__clear {
   position: absolute;
-  right: 18px;
+  right: 20px;
   top: 50%;
   transform: translateY(-50%);
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
+  width: 48px;
+  height: 48px;
   color: var(--muted);
 }
 .search__clear[hidden] {
   display: none;
 }
 
-/* ---------- 목록 ---------- */
+/* ---------- 차량 목록 ---------- */
 main {
-  padding: 12px 14px calc(var(--bar-h) + 96px);
+  padding: 4px 16px calc(var(--bar-h) + 96px);
 }
 .count {
   margin-bottom: 10px;
-  color: var(--muted);
-  font-weight: 700;
+  font-weight: 800;
 }
-/* ---------- 번호판 ---------- */
-.plate {
-  display: inline-flex;
-  align-items: stretch;
-  max-width: 100%;
-  height: 58px;
-  border: 3px solid var(--ink);
-  border-radius: 8px;
-  background: #fff;
-  overflow: hidden;
-}
-.plate__band {
-  flex: none;
-  width: 14px;
-  background: var(--sign);
-}
-.plate__num {
-  display: flex;
-  align-items: center;
-  padding: 0 12px 0 10px;
-  font-size: clamp(1.2rem, 5.9vw, 1.65rem);
-  font-weight: 900;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.plate--lg {
-  height: 84px;
-  margin: 0 auto 20px;
-  display: flex;
-  width: fit-content;
-}
-.plate--lg .plate__band {
-  width: 20px;
-}
-.plate--lg .plate__num {
-  font-size: clamp(1.8rem, 10vw, 2.6rem);
-}
-.plate--sm {
-  height: 40px;
-  border-width: 2px;
-}
-.plate--sm .plate__band {
-  width: 9px;
-}
-.plate--sm .plate__num {
-  font-size: 1.2rem;
-  padding: 0 8px 0 6px;
-}
-
 .cars {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -271,28 +203,44 @@ main {
 .car {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, auto) auto;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px 10px;
-  padding: 12px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 16px;
   border-radius: 14px;
   background: #fff;
   border: 2px solid var(--line);
   text-align: left;
 }
 .car:active {
-  background: #e3ebf7;
+  background: var(--bg);
+  border-color: var(--blue);
+}
+.num {
+  font-size: clamp(1.4rem, 7.2vw, 1.75rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.num--lg {
+  font-size: clamp(2rem, 11vw, 2.6rem);
+  text-align: center;
+  margin-bottom: 18px;
+}
+.num--sm {
+  font-size: 1.15rem;
 }
 .car strong {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .car__meta {
   grid-column: 1 / -1;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 .empty {
@@ -312,26 +260,25 @@ main {
   z-index: 3;
   display: flex;
   gap: 8px;
-  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
   background: #fff;
   border-top: 2px solid var(--line);
 }
 .entry input {
   flex: 1;
   min-width: 0;
-  height: 64px;
+  height: 68px;
   padding: 0 16px;
   border: 2px solid var(--line);
   border-radius: 12px;
   background: #fff;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 800;
-  letter-spacing: 0.03em;
 }
 .entry .primary {
-  min-height: 64px;
+  min-height: 68px;
   min-width: 96px;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
 }
 
 /* ---------- 다이얼로그 ---------- */
@@ -347,7 +294,7 @@ dialog::backdrop {
 .sheet {
   margin: auto auto 0;
   width: 100%;
-  padding: 26px 18px calc(18px + env(safe-area-inset-bottom));
+  padding: 28px 18px calc(16px + env(safe-area-inset-bottom));
   border-radius: 22px 22px 0 0;
   background: #fff;
 }
@@ -363,7 +310,7 @@ dialog::backdrop {
 .receipt {
   display: grid;
   gap: 8px;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
 }
 .receipt div {
   display: flex;
@@ -371,7 +318,7 @@ dialog::backdrop {
 }
 .receipt dt {
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 700;
 }
 .receipt dd {
   font-weight: 800;
@@ -379,17 +326,17 @@ dialog::backdrop {
 }
 .fee {
   margin: 18px 0;
-  padding: 16px 18px;
+  padding: 18px;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
   border-radius: 14px;
-  background: var(--curb);
+  background: var(--yellow);
   font-weight: 800;
 }
 .fee strong {
-  font-size: clamp(2rem, 10vw, 2.6rem);
+  font-size: clamp(2rem, 10vw, 2.4rem);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -399,32 +346,36 @@ dialog::backdrop {
   gap: 10px;
 }
 .actions .primary {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
 }
 .actions--even {
   grid-template-columns: 1fr 1fr;
 }
+.actions--even .secondary,
+.actions--even .file-btn {
+  font-size: 1rem;
+  padding: 0 10px;
+}
 .sheet__more {
-  margin-top: 24px;
+  margin-top: 20px;
   display: flex;
   justify-content: space-between;
 }
 
 .ask__msg {
   margin: 4px 0 20px;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 800;
   line-height: 1.45;
-  word-break: keep-all;
 }
 .ask__input {
   width: 100%;
-  height: 64px;
+  height: 68px;
   margin-bottom: 18px;
   padding: 0 16px;
-  border: 2px solid var(--sign);
+  border: 2px solid var(--blue);
   border-radius: 12px;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 800;
 }
 .ask__input[hidden] {
@@ -435,6 +386,7 @@ dialog::backdrop {
   order: 2;
 }
 
+/* ---------- 전체 화면 (정산 내역, 설정) ---------- */
 .full {
   width: 100%;
   height: 100%;
@@ -449,87 +401,89 @@ dialog::backdrop {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-  background: var(--sign);
+  min-height: 68px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--blue);
   color: #fff;
 }
 .dialog-head h2 {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
 }
 .date-pick {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 16px 14px 0;
-  font-weight: 700;
+  padding: 16px 16px 0;
+  font-weight: 800;
 }
 .date-pick input {
   flex: 1;
-  height: 52px;
+  height: 56px;
   padding: 0 12px;
   border: 2px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff;
+  font-weight: 700;
 }
 .total {
-  margin: 14px;
-  padding: 16px 18px;
+  margin: 14px 16px;
+  padding: 18px;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   border-radius: 14px;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 700;
+  background: #fff;
+  border: 2px solid var(--ink);
+  font-weight: 800;
 }
 .total strong {
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-variant-numeric: tabular-nums;
 }
 .history {
-  margin: 0 14px;
-  background: #fff;
-  border-radius: 14px;
-  border: 2px solid var(--line);
+  margin: 0 16px;
+  display: grid;
+  gap: 8px;
 }
 .history li {
   display: grid;
-  grid-template-columns: minmax(0, auto) auto;
-  justify-content: space-between;
-  gap: 6px 12px;
-  align-items: center;
-  padding: 12px;
-  border-top: 1px solid var(--line);
-}
-.history li:first-child {
-  border-top: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid var(--line);
 }
 .history strong {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .history__meta {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
 }
 .history__undo {
+  justify-self: end;
   min-height: 44px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 2px solid var(--line);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 700;
   white-space: nowrap;
 }
 .history .empty {
   display: block;
+  border: 0;
+  background: none;
 }
 
 .fee-form,
 .backup {
-  margin: 16px 14px 0;
+  margin: 16px 16px 0;
   padding: 18px;
   display: grid;
   gap: 12px;
@@ -539,53 +493,48 @@ dialog::backdrop {
 }
 .fee-form h3,
 .backup h3 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 .fee-form label {
-  white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   font-weight: 700;
+  white-space: nowrap;
 }
 .fee-form label span {
   display: flex;
   align-items: center;
   gap: 6px;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 700;
 }
 .fee-form input {
-  width: 5.5em;
-  height: 52px;
+  width: 5.2em;
+  height: 56px;
   padding: 0 12px;
   border: 2px solid var(--line);
   border-radius: 10px;
   text-align: right;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: var(--ink);
 }
 .hint {
   color: var(--muted);
-  font-size: 0.92rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
   line-height: 1.5;
 }
 .backup__status {
   font-weight: 800;
 }
-.backup .secondary,
-.backup .file-btn {
-  font-size: 1rem;
-  padding: 0 10px;
-}
 
 /* ---------- 토스트 (popover로 모달 위 top layer에 뜬다) ---------- */
 .toast {
   position: fixed;
-  inset: auto 14px calc(var(--bar-h) + 12px) 14px;
+  inset: auto 16px calc(var(--bar-h) + 12px) 16px;
   width: auto;
   margin: 0;
   border: 0;
@@ -593,7 +542,7 @@ dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 60px;
+  min-height: 64px;
   padding: 8px 8px 8px 18px;
   border-radius: 14px;
   background: var(--ink);
@@ -609,10 +558,10 @@ dialog::backdrop {
 }
 .toast button {
   flex: none;
-  min-height: 46px;
+  min-height: 48px;
   padding: 0 16px;
   border-radius: 10px;
-  background: var(--curb);
+  background: var(--yellow);
   color: var(--ink);
   font-weight: 800;
 }
@@ -623,10 +572,10 @@ dialog::backdrop {
 /* ---------- 좁은 폰 (360px 등) ---------- */
 @media (max-width: 380px) {
   .top h1 {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
   }
-  .p-mark {
-    display: none;
+  .nav-btn {
+    padding: 0 10px;
   }
   .entry .primary {
     min-width: 84px;

@@ -1,5 +1,5 @@
 // 파일을 바꾸면 VERSION을 올려야 폰에 새 버전이 깔린다
-const VERSION = "v4";
+const VERSION = "v5";
 const FILES = ["./", "./index.html", "./index.css", "./index.js", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {

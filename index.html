@@ -13,16 +13,16 @@
   </head>
   <body>
     <header class="top">
-      <h1><span class="p-mark" aria-hidden="true">P</span>주차요금정산</h1>
+      <h1>주차요금정산</h1>
       <nav>
-        <button type="button" class="nav-btn" id="open-history">정산 내역</button>
+        <button type="button" class="nav-btn" id="open-history">오늘 정산</button>
         <button type="button" class="nav-btn" id="open-settings">설정</button>
       </nav>
     </header>
 
     <div class="search">
       <label for="search-input" class="sr-only">차량 검색</label>
-      <input id="search-input" type="search" placeholder="검색 (뒷번호만 입력해도 돼요)" enterkeyhint="search" autocomplete="off" />
+      <input id="search-input" type="search" placeholder="차량 찾기 (뒷번호 4자리)" enterkeyhint="search" autocomplete="off" />
       <button type="button" class="search__clear" id="search-clear" aria-label="검색어 지우기" hidden>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
       </button>
@@ -35,17 +35,16 @@
 
     <form class="entry" id="entry-form" autocomplete="off">
       <label for="plate-input" class="sr-only">입차할 차량번호</label>
-      <input id="plate-input" type="text" placeholder="입차할 차량번호" enterkeyhint="done" />
+      <input id="plate-input" type="text" placeholder="차량번호 입력" enterkeyhint="done" />
       <button type="submit" class="primary">입차</button>
     </form>
 
     <!-- 출차 -->
     <dialog id="out-dialog" class="sheet" aria-labelledby="out-plate">
       <form method="dialog">
-        <div class="plate plate--lg" id="out-plate"></div>
+        <p class="num num--lg" id="out-plate"></p>
         <dl class="receipt">
           <div><dt>입차</dt><dd id="out-in"></dd></div>
-          <div><dt>출차</dt><dd id="out-out"></dd></div>
           <div><dt>주차시간</dt><dd id="out-dur"></dd></div>
         </dl>
         <p class="fee"><span>받을 요금</span><strong id="out-fee"></strong></p>
