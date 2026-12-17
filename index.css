@@ -598,6 +598,17 @@ dialog::backdrop {
 .toast button[hidden] {
   display: none;
 }
+#toast-msg {
+  flex: 1;
+}
+.toast .toast__close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  padding: 0;
+  background: none;
+  color: #fff;
+}
 
 /* ---------- 좁은 폰 (360px 등) ---------- */
 @media (max-width: 380px) {

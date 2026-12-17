@@ -117,7 +117,11 @@ const toast = (msg, onUndo) => {
   };
   setToast(true);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => setToast(false), onUndo ? 15000 : 3000);
+  toastTimer = setTimeout(() => setToast(false), onUndo ? 5000 : 3000);
+};
+$("#toast-close").onclick = () => {
+  clearTimeout(toastTimer);
+  setToast(false);
 };
 
 /* ---------- 주차 목록 + 검색 ---------- */
