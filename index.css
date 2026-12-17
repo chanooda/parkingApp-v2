@@ -1,4 +1,10 @@
-/* Pretendard (SIL OFL 1.1, fonts/LICENSE.txt). 상용 한글 2,350자 서브셋, 쓰는 굵기만 */
+/* Pretendard (SIL OFL 1.1, fonts/LICENSE.txt). 상용 한글 2,350자 서브셋, 쓰는 굵기만. 500=보조 정보, 600~900=본문·버튼·번호·요금 */
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/Pretendard-Medium.subset.woff2") format("woff2");
+}
 @font-face {
   font-family: "Pretendard";
   font-weight: 600;
@@ -86,7 +92,7 @@ button,
 }
 input::placeholder {
   color: #5b6778;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* ---------- 버튼 ---------- */
@@ -267,13 +273,13 @@ main {
   grid-column: 1 / -1;
   color: var(--muted);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 .empty {
   padding: 48px 12px;
   text-align: center;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.6;
 }
 
@@ -344,7 +350,7 @@ dialog::backdrop {
 }
 .receipt dt {
   color: var(--muted);
-  font-weight: 700;
+  font-weight: 500;
 }
 .receipt dd {
   font-weight: 800;
@@ -489,7 +495,7 @@ dialog::backdrop {
 .history__meta {
   color: var(--muted);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 .history__undo {
   justify-self: end;
@@ -534,7 +540,7 @@ dialog::backdrop {
   align-items: center;
   gap: 6px;
   color: var(--muted);
-  font-weight: 700;
+  font-weight: 500;
 }
 .fee-form input {
   width: 5.2em;
@@ -550,7 +556,7 @@ dialog::backdrop {
 .hint {
   color: var(--muted);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
 }
 .backup__status {
