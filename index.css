@@ -493,7 +493,7 @@ dialog::backdrop {
 }
 .fee-form h3,
 .backup h3 {
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 .fee-form label {
   display: flex;
