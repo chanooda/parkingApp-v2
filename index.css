@@ -178,9 +178,7 @@ input::placeholder {
 
 /* ---------- 검색 ---------- */
 .search {
-  position: sticky;
-  top: calc(68px + env(safe-area-inset-top));
-  z-index: 2;
+  position: relative; /* 지우기(×) 버튼 기준 */
   padding: 12px 16px;
   background: var(--bg);
 }

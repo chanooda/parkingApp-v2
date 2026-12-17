@@ -1,5 +1,5 @@
 // 파일을 바꾸면 VERSION을 올려야 폰에 새 버전이 깔린다
-const VERSION = "v7";
+const VERSION = "v8";
 const FILES = ["./", "./index.html", "./index.css", "./index.js", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png",
   "./fonts/Pretendard-Medium.subset.woff2", "./fonts/Pretendard-SemiBold.subset.woff2", "./fonts/Pretendard-Bold.subset.woff2",
   "./fonts/Pretendard-ExtraBold.subset.woff2", "./fonts/Pretendard-Black.subset.woff2"];
